@@ -111,7 +111,7 @@ variable "secret_name" {
 }
 
 variable "estate" {
-  description = "naming.environment -> ANSIBLE_ESTATE (the Environment tag value). On AWS this came from var.tags[\"Environment\"]; here it is passed explicitly."
+  description = "naming.environment -> ANSIBLE_ESTATE (the Environment tag value). Passed explicitly rather than read from var.tags."
   type        = string
 }
 
@@ -152,11 +152,10 @@ variable "reconverge_minutes" {
   description = <<-EOT
     How often the control node converges the estate (ansible-estate.timer,
     OnUnitActiveSec). The repo refresh and self-converge (ansible-bootstrap.timer)
-    runs at half that interval, minimum 5 minutes, keeping the AWS ratio of two
+    runs at half that interval, minimum 5 minutes, so there are two
     bootstrap runs per estate run (60 -> 60/30, the Ansible repo's own defaults).
     Applied as systemd drop-ins written by cloud-init, so the unit files in the
-    Ansible repo stay unchanged. On AWS this variable existed but was never
-    used. It is part of custom_data: changing it rebuilds the control node.
+    Ansible repo stay unchanged. It is part of custom_data: changing it rebuilds the control node.
   EOT
   type        = number
   default     = 60

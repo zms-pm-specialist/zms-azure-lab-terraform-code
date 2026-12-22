@@ -40,7 +40,7 @@ variable "subnet_id" {
 }
 
 variable "bastion_allowed_cidrs" {
-  description = "Source CIDRs allowed on tcp/3389. No default, as on AWS."
+  description = "Source CIDRs allowed on tcp/3389. No default."
   type        = list(string)
 
   validation {
@@ -74,7 +74,7 @@ variable "size" {
 }
 
 variable "image" {
-  description = "Windows Server 2022 Gen2 (supports Trusted Launch), as on AWS. 2022-datacenter-g2 confirmed in centralindia on 2026-10-16; 2025-datacenter-g2 is also available there."
+  description = "Windows Server 2022 Gen2 (supports Trusted Launch). 2022-datacenter-g2 confirmed in centralindia on 2026-10-16; 2025-datacenter-g2 is also available there."
   type = object({
     publisher = string
     offer     = string

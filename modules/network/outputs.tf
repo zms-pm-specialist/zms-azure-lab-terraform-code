@@ -19,7 +19,7 @@ output "vnet_cidr" {
 }
 
 output "subnet_ids" {
-  description = "Subnet IDs by name: public, private-app, private-eks (if created), management, plus any extra_subnets."
+  description = "Subnet IDs by name: public, private-app, private-k8s (if created), management, plus any extra_subnets."
   value       = { for tier, s in azurerm_subnet.this : tier => s.id }
 }
 
@@ -38,9 +38,9 @@ output "private_app_subnet_id" {
   value       = azurerm_subnet.this["private-app"].id
 }
 
-output "private_eks_subnet_id" {
-  description = "Private-eks tier subnet, or null when not created."
-  value       = try(azurerm_subnet.this["private-eks"].id, null)
+output "private_k8s_subnet_id" {
+  description = "Private-k8s tier subnet, or null when not created."
+  value       = try(azurerm_subnet.this["private-k8s"].id, null)
 }
 
 output "management_subnet_id" {

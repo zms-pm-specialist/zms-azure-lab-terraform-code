@@ -41,7 +41,7 @@ variable "tags" {
 # Network and rings
 
 variable "vnet_cidr" {
-  description = "VNet address space (AWS default 10.90.0.0/16)."
+  description = "VNet address space (for example 10.90.0.0/16)."
   type        = string
 }
 
@@ -51,7 +51,7 @@ variable "environments" {
 }
 
 variable "tier_os" {
-  description = "Distro per tier, applied in every ring. AWS could only build Ubuntu rings; any supported distro works here. Changing a tier's distro replaces that tier's VMs in every ring."
+  description = "Distro per tier, applied in every ring. Any supported distro works. Changing a tier's distro replaces that tier's VMs in every ring."
   type = map(object({
     distro     = string
     os_version = optional(string)
@@ -221,7 +221,7 @@ variable "windows_admin_username" {
 }
 
 variable "windows_admin_password" {
-  description = "winrm_password. Required, as on AWS."
+  description = "winrm_password. Required."
   type        = string
   sensitive   = true
 }

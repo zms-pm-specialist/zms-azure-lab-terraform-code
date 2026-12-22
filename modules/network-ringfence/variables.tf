@@ -25,7 +25,7 @@ variable "tags" {
 }
 
 variable "vnet_cidr" {
-  description = "VNet address space, e.g. 10.90.0.0/16. Split as on AWS: cidrsubnet(vnet, 4, 0) is the shared supernet, ring i gets cidrsubnet(vnet, 4, i + 1), and each ring's tier t gets cidrsubnet(ring, 4, t)."
+  description = "VNet address space, e.g. 10.90.0.0/16. Split as follows: cidrsubnet(vnet, 4, 0) is the shared supernet, ring i gets cidrsubnet(vnet, 4, i + 1), and each ring's tier t gets cidrsubnet(ring, 4, t)."
   type        = string
 
   validation {
@@ -36,8 +36,8 @@ variable "vnet_cidr" {
 
 variable "environments" {
   description = <<-EOT
-    Ring names, 2-3 entries of 2-12 lowercase letters/digits (AWS validation).
-    LIST POSITION DETERMINES THE ADDRESS BLOCK, as on AWS: appending a ring is
+    Ring names, 2-3 entries of 2-12 lowercase letters/digits.
+    LIST POSITION DETERMINES THE ADDRESS BLOCK: appending a ring is
     safe; reordering or removing one changes every later ring's CIDR, which
     Azure cannot apply to subnets that hold NICs. Treat the list as append-only.
   EOT
@@ -66,7 +66,7 @@ variable "dns_servers" {
 }
 
 variable "enable_nat_gateway" {
-  description = "One NAT Gateway for every subnet (AWS: single_nat_gateway = true by default here)."
+  description = "One NAT Gateway for every subnet."
   type        = bool
   default     = true
 }
@@ -93,7 +93,7 @@ variable "bastion_allowed_cidrs" {
 }
 
 variable "blocked_egress_rings" {
-  description = "Rings whose internet egress is cut: their route table gets 0.0.0.0/0 -> None. This is the Azure use of the per-ring route tables that AWS created for the same purpose but never used. Intra-VNet traffic is unaffected."
+  description = "Rings whose internet egress is cut: their route table gets 0.0.0.0/0 -> None. This is what the per-ring route tables are for. Intra-VNet traffic is unaffected."
   type        = set(string)
   default     = []
 }

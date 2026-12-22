@@ -26,7 +26,7 @@ variable "write_private_key_file" {
 }
 
 variable "output_dir" {
-  description = "Directory for the .pem file. Empty means the root module directory (path.root), as in the AWS build."
+  description = "Directory for the .pem file. Empty means the root module directory (path.root)."
   type        = string
   default     = ""
 }

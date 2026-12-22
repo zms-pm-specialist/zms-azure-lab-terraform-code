@@ -1,5 +1,4 @@
-# One VNet split into a shared admin block and 2-3 environment rings,
-# ported from the AWS `network-ringfence` module. Same address plan and
+# One VNet split into a shared admin block and 2-3 environment rings, with
 # flat routing (every ring can route to every other ring).
 #
 # NO NETWORK FENCE (changed 2026-11-03). Every ring NSG keeps only Azure's
@@ -15,10 +14,9 @@
 # blocked_egress_rings can be added without re-plumbing), and the AppEnv tag
 # that Ansible uses to keep each ring's application wired to itself.
 #
-# Differences from AWS: one subnet per tier per ring (Azure subnets are not
-# zone-scoped, so az_count is gone); one NSG per ring shared by its four tier
-# subnets; subnets cannot be tagged, so AppEnv and Tier go on the NSGs and
-# route tables.
+# Layout: one subnet per tier per ring (Azure subnets are not zone-scoped);
+# one NSG per ring shared by its four tier subnets; subnets cannot be tagged,
+# so AppEnv and Tier go on the NSGs and route tables.
 
 locals {
   tiers = ["web", "middleware", "db", "client"]

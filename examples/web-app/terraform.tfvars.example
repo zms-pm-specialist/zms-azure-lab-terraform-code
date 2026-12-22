@@ -60,7 +60,7 @@ vnet_cidr = "10.191.0.0/16"   # /24 subnets at offsets .0, .10, .20, .30, .40, .
 # Where each VM goes (every subnet is a /24 of vnet_cidr):
 #   public              .0    bastion
 #   private-app         .10   web, middleware, db
-#   private-eks         .20   reserved, empty
+#   private-k8s         .20   reserved, empty
 #   management          .30   reserved, empty
 #   client              .40   client
 #   infra               .50   infrastructure services, empty for now

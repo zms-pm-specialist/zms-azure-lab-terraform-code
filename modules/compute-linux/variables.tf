@@ -25,7 +25,7 @@ variable "tags" {
 }
 
 variable "subnet_id" {
-  description = "Default subnet for hosts that set no subnet_id of their own (normally network.private_app_subnet_id). Azure subnets span the region, so there is no per-AZ round-robin as on AWS."
+  description = "Default subnet for hosts that set no subnet_id of their own (normally network.private_app_subnet_id). Azure subnets span the region, so there is no per-zone round-robin."
   type        = string
   default     = null
 }
@@ -34,7 +34,7 @@ variable "hosts" {
   description = <<-EOT
     Linux hosts, keyed by a stable host key (decision 6). The key becomes part
     of the VM name, so adding, removing or reordering entries never re-keys
-    other hosts, unlike the AWS list-position keys.
+    other hosts, unlike list-position keys.
 
       distro     : ubuntu | rhel | sles
       os_version : ubuntu 22.04 | 24.04 | 26.04 (omit = 24.04), rhel 8 | 9 | 10,
@@ -70,7 +70,7 @@ variable "hosts" {
 
   validation {
     condition     = alltrue([for h in values(var.hosts) : contains(["ubuntu", "rhel", "sles"], h.distro)])
-    error_message = "distro must be ubuntu, rhel or sles. Amazon Linux was removed (decision 1)."
+    error_message = "distro must be ubuntu, rhel or sles."
   }
 
   validation {
@@ -89,7 +89,7 @@ variable "hosts" {
 }
 
 variable "ssh_public_key" {
-  description = "keypair.public_key_openssh. One key for the whole estate, as on AWS."
+  description = "keypair.public_key_openssh. One key for the whole estate."
   type        = string
 }
 
@@ -178,7 +178,7 @@ variable "identity_ids" {
 }
 
 variable "custom_data" {
-  description = "Optional cloud-config applied to every host in this call. Changing it replaces the VMs, the Azure equivalent of user_data_replace_on_change. Null sends none: the AWS payloads only enabled the SSM agent, which has no Azure counterpart."
+  description = "Optional cloud-config applied to every host in this call. Changing it replaces the VMs. Null sends none."
   type        = string
   default     = null
 }

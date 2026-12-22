@@ -1,8 +1,7 @@
-# Private DNS zone for one estate, ported from the AWS `dns` module (Route 53
-# private hosted zone plus one A record per host).
+# Private DNS zone for one estate.
 #
-# On Azure the VNet link auto-registers every VM under its computer name, so
-# the per-host A records are no longer needed. a_records adds optional aliases
+# The VNet link auto-registers every VM under its computer name, so no
+# per-host A records are needed. a_records adds optional aliases
 # on top (the estate module uses host keys, e.g. "web" next to the
 # auto-registered "zms-webapp-web").
 #

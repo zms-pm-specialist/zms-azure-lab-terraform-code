@@ -1,14 +1,14 @@
-# Windows Server workloads, ported from the AWS compute-windows module.
+# Windows Server workloads.
 #
-# Changes from AWS:
-#   - Keyed by host key, not list position (decision 6). The AWS rule "the
-#     first entry must be dc" becomes "exactly one host has role dc".
+# Design notes:
+#   - Keyed by host key, not list position (decision 6). Exactly one host has
+#     role dc.
 #   - computer_name is "<prefix>-<host key>", at most 15 characters; the Azure
 #     resource name stays long.
 #   - dc, adc and rodc always get a static private IP (Microsoft's guidance
-#     for domain controllers; AWS ENI addresses were fixed for life anyway).
+#     for domain controllers).
 #   - The admin account comes from admin_username/admin_password, not from a
-#     user-data script. WinRM is configured by Run Command (decision 3),
+#     first-boot script. WinRM is configured by Run Command (decision 3),
 #     because Azure does not execute Windows custom_data.
 #   - Windows Update off by default (patch_mode = Manual).
 #   - No security group: the flat model lives in the subnet NSG, whose
@@ -27,7 +27,7 @@ locals {
       )
 
       # Contract tags last. Domain_Controller is decorative (no Ansible group
-      # consumes it), kept for parity with AWS. ADDomain / ADNetBIOS are read
+      # consumes it). ADDomain / ADNetBIOS are read
       # by the Ansible AD plays (windows-adds, -adc, -rodc, -domain-join) as
       # the forest to build or join; without them those plays use their
       # built-in alcor.co.in / ALCOR, so estates that set neither are unchanged.
@@ -107,8 +107,7 @@ resource "azurerm_windows_virtual_machine" "this" {
 }
 
 # Editing winrm-bootstrap.ps1 re-runs it on every host on the next apply,
-# without rebuilding the VMs. On AWS the same edit replaced the instances
-# (user_data_replace_on_change), including the domain controller.
+# without rebuilding the VMs (including the domain controller).
 resource "azurerm_virtual_machine_run_command" "winrm_bootstrap" {
   for_each = var.bootstrap_winrm ? local.hosts : {}
 

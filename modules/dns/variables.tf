@@ -24,7 +24,7 @@ variable "link_name" {
 }
 
 variable "registration_enabled" {
-  description = "Auto-register every VM's primary NIC in the zone, named by the VM's computer name. Replaces the AWS per-host A records. A VNet can auto-register into only one zone."
+  description = "Auto-register every VM's primary NIC in the zone, named by the VM's computer name. A VNet can auto-register into only one zone."
   type        = bool
   default     = true
 }

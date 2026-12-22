@@ -14,7 +14,7 @@
 #   client              .40/24  client
 #   infra               .50/24  dc (.10), rodc (.12)
 #   ansible-management  .60/24  Ansible control node
-# plus the reserved private-eks (.20) and management (.30) tiers every estate
+# plus the reserved private-k8s (.20) and management (.30) tiers every estate
 # has; nothing is placed in them here. Every subnet keeps the flat model
 # (AllowVnetInBound) and the NAT Gateway, so every host reaches the DCs and
 # the control node reaches every host.

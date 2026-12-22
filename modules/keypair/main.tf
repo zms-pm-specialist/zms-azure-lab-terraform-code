@@ -1,10 +1,9 @@
-# One SSH key pair for the whole estate (a deliberate teaching choice carried
-# over from AWS). The public key goes to admin_ssh_key on every Linux VM; the
+# One SSH key pair for the whole estate (a deliberate teaching choice).
+# The public key goes to admin_ssh_key on every Linux VM; the
 # private key goes into the consolidated Key Vault secret as ssh_private_key.
 #
-# The AWS module also registered an aws_key_pair and could copy the key to an
-# SSM SecureString. Azure has no key-pair resource, and the optional copy is
-# dropped because the consolidated secret already carries the private key.
+# No separate key resource: Azure has no key-pair object, and the
+# consolidated secret already carries the private key.
 
 resource "tls_private_key" "this" {
   algorithm = "RSA"

@@ -14,7 +14,7 @@ output "private_ips" {
 }
 
 output "roles_by_key" {
-  description = "Role by host key. Known at plan time, so callers can build plan-time DNS record keys from it (as estate-ringfenced did on AWS)."
+  description = "Role by host key. Known at plan time, so callers can build plan-time DNS record keys from it (estate-ringfenced does)."
   value       = { for k, h in var.hosts : k => h.role }
 }
 

@@ -155,7 +155,7 @@ variable "windows_admin_username" {
 }
 
 variable "windows_admin_password" {
-  description = "Windows local administrator password (winrm_password). Required, as on AWS. Put it in secrets.auto.tfvars."
+  description = "Windows local administrator password (winrm_password). Required. Put it in secrets.auto.tfvars."
   type        = string
   sensitive   = true
 }
@@ -201,7 +201,7 @@ variable "environments" {
 }
 
 variable "tier_os" {
-  description = "Distro per tier, in every ring. Ubuntu by default, as on AWS (where rings could only be Ubuntu)."
+  description = "Distro per tier, in every ring. Ubuntu by default."
   type = map(object({
     distro     = string
     os_version = optional(string)
@@ -221,7 +221,7 @@ variable "blocked_egress_rings" {
 }
 
 variable "private_dns_zone_name" {
-  description = "Azure Private DNS zone. AWS default ringfence.internal.local; the committed AWS tfvars used alcor.co.in, which is safe here (no domain controller)."
+  description = "Azure Private DNS zone. A real domain such as alcor.co.in is also safe here (no domain controller)."
   type        = string
   default     = "ringfence.internal.local"
 }

@@ -1,5 +1,4 @@
-# A deliberately smaller set than the 51 AWS outputs: SSM- and IAM-specific
-# outputs have no counterpart, and the per-host maps replace per-module lists.
+# A deliberately small set: per-host maps rather than per-module lists.
 
 output "environment" {
   value = module.naming.environment
