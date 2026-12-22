@@ -1,4 +1,4 @@
-# deployments/web-app-adds: the three-tier Service Desk of deployments/web-app
+# examples/web-app-adds: the three-tier Service Desk of examples/web-app
 # on a distro of your choice, plus an Active Directory forest. 8 VMs by
 # default:
 #   4 x Linux (web, middleware, db, client): Ubuntu, RHEL or SLES, any version

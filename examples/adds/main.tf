@@ -1,4 +1,4 @@
-# deployments/adds: the Active Directory lab. 7 VMs, as on AWS:
+# examples/adds: the Active Directory lab. 7 VMs, as on AWS:
 # 5 x Windows Server 2022 (dc, adc, rodc, client, fileshare), the Windows RDP
 # bastion and the Ansible control node. The forest is ad_domain_name
 # (default safemarch.local).

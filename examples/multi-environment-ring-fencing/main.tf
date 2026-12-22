@@ -1,4 +1,4 @@
-# deployments/multi-environment-ring-fencing: 14 VMs, as on AWS. Three rings
+# examples/multi-environment-ring-fencing: 14 VMs, as on AWS. Three rings
 # (prod, uat, dev) of four Ubuntu hosts (web, middleware, db, client), plus a
 # shared Linux bastion and the Ansible control node.
 #

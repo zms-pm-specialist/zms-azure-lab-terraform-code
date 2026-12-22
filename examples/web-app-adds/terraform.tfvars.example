@@ -1,7 +1,7 @@
 # =============================================================================
-# deployments/web-app-adds : terraform.tfvars.example
+# examples/web-app-adds : terraform.tfvars.example
 #
-# The three-tier Service Desk of deployments/web-app on the Linux distro of
+# The three-tier Service Desk of examples/web-app on the Linux distro of
 # your choice (section 4), plus an Active Directory forest (section 5): a
 # forest root DC and a read-only DC. The client, the two DCs ("infra") and
 # the Ansible control node ("ansible-management") each have a subnet of
