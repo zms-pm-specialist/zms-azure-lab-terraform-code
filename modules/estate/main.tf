@@ -131,7 +131,7 @@ module "network" {
 
   vnet_cidr                 = var.vnet_cidr
   subnet_newbits            = var.subnet_newbits
-  create_private_eks_subnet = var.create_private_eks_subnet
+  create_private_k8s_subnet = var.create_private_k8s_subnet
   extra_subnets             = var.extra_subnets
   nat_gateway_sku           = var.nat_gateway_sku
   dns_servers               = var.dns_servers

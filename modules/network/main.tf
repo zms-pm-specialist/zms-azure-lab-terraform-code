@@ -21,14 +21,14 @@ locals {
   tier_offsets = {
     "public"      = 0
     "private-app" = 10
-    "private-eks" = 20
+    "private-k8s" = 20
     "management"  = 30
   }
 
   tier_overrides = {
     "public"      = var.public_subnet_cidr
     "private-app" = var.private_app_subnet_cidr
-    "private-eks" = var.private_eks_subnet_cidr
+    "private-k8s" = var.private_k8s_subnet_cidr
     "management"  = var.management_subnet_cidr
   }
 
@@ -39,7 +39,7 @@ locals {
     {
       for tier, offset in local.tier_offsets :
       tier => coalesce(local.tier_overrides[tier], cidrsubnet(var.vnet_cidr, var.subnet_newbits, offset))
-      if tier != "private-eks" || var.create_private_eks_subnet
+      if tier != "private-k8s" || var.create_private_k8s_subnet
     },
     {
       for name, s in var.extra_subnets :

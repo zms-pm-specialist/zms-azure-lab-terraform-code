@@ -72,8 +72,8 @@ variable "windows_subnet" {
   default     = "private-app"
 
   validation {
-    condition     = contains(concat(["public", "private-app", "management"], var.create_private_eks_subnet ? ["private-eks"] : [], keys(var.extra_subnets)), var.windows_subnet)
-    error_message = "windows_subnet must be public, private-app, management, private-eks (when create_private_eks_subnet) or a key of extra_subnets."
+    condition     = contains(concat(["public", "private-app", "management"], var.create_private_k8s_subnet ? ["private-k8s"] : [], keys(var.extra_subnets)), var.windows_subnet)
+    error_message = "windows_subnet must be public, private-app, management, private-k8s (when create_private_k8s_subnet) or a key of extra_subnets."
   }
 }
 
@@ -83,13 +83,13 @@ variable "control_subnet" {
   default     = "management"
 
   validation {
-    condition     = contains(concat(["public", "private-app", "management"], var.create_private_eks_subnet ? ["private-eks"] : [], keys(var.extra_subnets)), var.control_subnet)
-    error_message = "control_subnet must be public, private-app, management, private-eks (when create_private_eks_subnet) or a key of extra_subnets."
+    condition     = contains(concat(["public", "private-app", "management"], var.create_private_k8s_subnet ? ["private-k8s"] : [], keys(var.extra_subnets)), var.control_subnet)
+    error_message = "control_subnet must be public, private-app, management, private-k8s (when create_private_k8s_subnet) or a key of extra_subnets."
   }
 }
 
-variable "create_private_eks_subnet" {
-  description = "Create the reserved private-eks tier."
+variable "create_private_k8s_subnet" {
+  description = "Create the reserved private-k8s tier."
   type        = bool
   default     = true
 }
@@ -223,9 +223,9 @@ variable "linux_hosts" {
 
   validation {
     condition = alltrue([for h in values(var.linux_hosts) : h.subnet == null || contains(
-      concat(["public", "private-app", "management"], var.create_private_eks_subnet ? ["private-eks"] : [], keys(var.extra_subnets)), coalesce(h.subnet, "-")
+      concat(["public", "private-app", "management"], var.create_private_k8s_subnet ? ["private-k8s"] : [], keys(var.extra_subnets)), coalesce(h.subnet, "-")
     )])
-    error_message = "linux_hosts subnet must be public, private-app, management, private-eks (when create_private_eks_subnet) or a key of extra_subnets."
+    error_message = "linux_hosts subnet must be public, private-app, management, private-k8s (when create_private_k8s_subnet) or a key of extra_subnets."
   }
 }
 

@@ -67,8 +67,8 @@ variable "private_app_subnet_cidr" {
   default     = null
 }
 
-variable "private_eks_subnet_cidr" {
-  description = "Override for the private-eks tier. Null uses offset 20."
+variable "private_k8s_subnet_cidr" {
+  description = "Override for the private-k8s tier. Null uses offset 20."
   type        = string
   default     = null
 }
@@ -95,8 +95,8 @@ variable "extra_subnets" {
   default = {}
 
   validation {
-    condition     = alltrue([for n in keys(var.extra_subnets) : can(regex("^[a-z][a-z0-9-]{1,20}$", n)) && !contains(["public", "private-app", "private-eks", "management"], n)])
-    error_message = "extra_subnets names must be 2-21 lowercase letters, digits or hyphens, start with a letter, and not reuse a tier name (public, private-app, private-eks, management)."
+    condition     = alltrue([for n in keys(var.extra_subnets) : can(regex("^[a-z][a-z0-9-]{1,20}$", n)) && !contains(["public", "private-app", "private-k8s", "management"], n)])
+    error_message = "extra_subnets names must be 2-21 lowercase letters, digits or hyphens, start with a letter, and not reuse a tier name (public, private-app, private-k8s, management)."
   }
 
   validation {
@@ -117,8 +117,8 @@ variable "extra_subnets" {
   }
 }
 
-variable "create_private_eks_subnet" {
-  description = "Create the private-eks tier. Reserved capacity: nothing lands there today."
+variable "create_private_k8s_subnet" {
+  description = "Create the private-k8s tier. Reserved capacity: nothing lands there today."
   type        = bool
   default     = true
 }
