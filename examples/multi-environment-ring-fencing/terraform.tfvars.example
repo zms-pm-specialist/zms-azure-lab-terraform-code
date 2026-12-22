@@ -1,5 +1,5 @@
 # =============================================================================
-# deployments/multi-environment-ring-fencing : terraform.tfvars.example
+# examples/multi-environment-ring-fencing : terraform.tfvars.example
 #
 # Ring fencing: 2-3 application rings (default prod, uat, dev) of four
 # hosts each (web, middleware, db, client) in their own subnets, plus a

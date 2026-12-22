@@ -12,11 +12,11 @@ Steps 1-7 and 9 of 9 are written: three ported deployments (`adds`, `web-app`, t
 | `modules/network` | Written (step 3) |
 | `modules/ansible-control`, `compute-linux` | Written (steps 4-5) |
 | `modules/compute-windows`, `bastion`, `bastion-windows` | Written (step 6) |
-| `modules/dns`, `estate`; `deployments/adds`, `web-app` | Written (step 7; `deployments/custom` removed 2026-11-03) |
-| `modules/network-ringfence`, `estate-ringfenced`; `deployments/multi-environment-ring-fencing` | Written (step 9) |
-| `deployments/web-app-adds` (Service Desk on a chosen distro + AD forest in its own subnet) | Written, 2026-10-21; plan-tested, not applied yet |
+| `modules/dns`, `estate`; `examples/adds`, `web-app` | Written (step 7; `deployments/custom` removed 2026-11-03) |
+| `modules/network-ringfence`, `estate-ringfenced`; `examples/multi-environment-ring-fencing` | Written (step 9) |
+| `examples/web-app-adds` (Service Desk on a chosen distro + AD forest in its own subnet) | Written, 2026-10-21; plan-tested, not applied yet |
 
-**Validation so far.** On 2026-10-16 the four deployments passed `validate` and `fmt` under OpenTofu 1.10.7 with azurerm 5.5.0, built from the same provider source as Terraform's. The naming, subnet, ring address-plan, Windows, Linux and template logic was also evaluated with real inputs, and `verify-ring-fence.sh` was exercised against live sockets for its pass and fail paths. Since then `deployments/web-app` has been applied with HashiCorp Terraform 1.14.4 and converged by Ansible end to end (latest check 2026-10-29: every tier healthy, re-converges report no changes). The other deployments have not yet run against a live estate.
+**Validation so far.** On 2026-10-16 the four deployments passed `validate` and `fmt` under OpenTofu 1.10.7 with azurerm 5.5.0, built from the same provider source as Terraform's. The naming, subnet, ring address-plan, Windows, Linux and template logic was also evaluated with real inputs, and `verify-ring-fence.sh` was exercised against live sockets for its pass and fail paths. Since then `examples/web-app` has been applied with HashiCorp Terraform 1.14.4 and converged by Ansible end to end (latest check 2026-10-29: every tier healthy, re-converges report no changes). The other deployments have not yet run against a live estate.
 
 ## Prerequisites
 
@@ -44,10 +44,10 @@ Steps 1-7 and 9 of 9 are written: three ported deployments (`adds`, `web-app`, t
 
 | Deployment | Environment | VNet | Builds | Private DNS zone |
 | --- | --- | --- | --- | --- |
-| `deployments/adds` | `adds` | 10.192.0.0/16 | 5 Windows (dc, adc, rodc, client, share), Windows bastion (default `bastion_type`), control node: 7 VMs. All five in `private-app` (dc, adc, rodc static .10, .11, .12), the control node in `management`. Forest `ad_domain_name` (default `safemarch.local`), published on every Windows VM as the `ADDomain` / `ADNetBIOS` tags | none (the DCs own the forest's DNS) |
-| `deployments/web-app` | `webapp` | 10.191.0.0/16 | 4 Ubuntu (web, middleware, db, client), Linux bastion, control node: 6 VMs. The client is in its own `client` subnet (10.191.40.0/24), the control node in `ansible-management` (10.191.60.0/24); `infra` (10.191.50.0/24) is kept empty for infrastructure services | `webapp.internal.local` |
-| `deployments/multi-environment-ring-fencing` | `ringfence` | 10.90.0.0/16 | 3 rings (prod, uat, dev) x 4 Ubuntu tiers (web, middleware, db, client), one subnet per tier per ring, ring NSGs open to the whole VNet; shared Linux bastion, control node in the shared `management` subnet: 14 VMs | `ringfence.internal.local` |
-| `deployments/web-app-adds` | `webappad` | 10.193.0.0/16 | The `web-app` Service Desk on Ubuntu 22.04/24.04/26.04, RHEL 8/9/10 or SLES 15/16 (`linux_distro`, `linux_os_version`, per tier `tier_os`), plus 2 Windows (dc, rodc) for the forest you name in `ad_domain_name` (prompted if unset), Linux bastion, control node: 8 VMs. The client is in its own `client` subnet (10.193.40.0/24), both DCs in `infra` (10.193.50.0/24, DCs .10 and .12) and the control node in `ansible-management` (10.193.60.0/24) | `webappad.internal.local` (must differ from the forest) |
+| `examples/adds` | `adds` | 10.192.0.0/16 | 5 Windows (dc, adc, rodc, client, share), Windows bastion (default `bastion_type`), control node: 7 VMs. All five in `private-app` (dc, adc, rodc static .10, .11, .12), the control node in `management`. Forest `ad_domain_name` (default `safemarch.local`), published on every Windows VM as the `ADDomain` / `ADNetBIOS` tags | none (the DCs own the forest's DNS) |
+| `examples/web-app` | `webapp` | 10.191.0.0/16 | 4 Ubuntu (web, middleware, db, client), Linux bastion, control node: 6 VMs. The client is in its own `client` subnet (10.191.40.0/24), the control node in `ansible-management` (10.191.60.0/24); `infra` (10.191.50.0/24) is kept empty for infrastructure services | `webapp.internal.local` |
+| `examples/multi-environment-ring-fencing` | `ringfence` | 10.90.0.0/16 | 3 rings (prod, uat, dev) x 4 Ubuntu tiers (web, middleware, db, client), one subnet per tier per ring, ring NSGs open to the whole VNet; shared Linux bastion, control node in the shared `management` subnet: 14 VMs | `ringfence.internal.local` |
+| `examples/web-app-adds` | `webappad` | 10.193.0.0/16 | The `web-app` Service Desk on Ubuntu 22.04/24.04/26.04, RHEL 8/9/10 or SLES 15/16 (`linux_distro`, `linux_os_version`, per tier `tier_os`), plus 2 Windows (dc, rodc) for the forest you name in `ad_domain_name` (prompted if unset), Linux bastion, control node: 8 VMs. The client is in its own `client` subnet (10.193.40.0/24), both DCs in `infra` (10.193.50.0/24, DCs .10 and .12) and the control node in `ansible-management` (10.193.60.0/24) | `webappad.internal.local` (must differ from the forest) |
 
 ### Configuring a deployment
 
@@ -75,7 +75,7 @@ Each deployment writes `connection-details.txt` (SSH/RDP/serial-console commands
 **Ring address plan** (as on AWS): shared block 10.90.0.0/20 with public 10.90.0.0/24 and management 10.90.8.0/24; rings prod 10.90.16.0/20, uat 10.90.32.0/20, dev 10.90.48.0/20; tiers web/middleware/db/client at .16/.17/.18/.19 inside prod (likewise for the others). The `environments` list is append-only: position sets each ring's block.
 
 ```powershell
-cd deployments\web-app
+cd examples\web-app
 Copy-Item terraform.tfvars.example terraform.tfvars      # set bastion_allowed_cidrs; review sections 2-7
 Copy-Item secrets.auto.tfvars.example secrets.auto.tfvars   # then fill in the passwords it lists
 terraform init
