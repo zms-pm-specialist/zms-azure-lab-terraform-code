@@ -30,7 +30,7 @@ variable "subnet_id" {
 }
 
 variable "bastion_allowed_cidrs" {
-  description = "Source CIDRs allowed on tcp/22. No default, as on AWS."
+  description = "Source CIDRs allowed on tcp/22. No default."
   type        = list(string)
 
   validation {
@@ -40,7 +40,7 @@ variable "bastion_allowed_cidrs" {
 }
 
 variable "create_public_ip" {
-  description = "Attach a Standard static public IP (the AWS optional EIP). Without it the bastion is reachable only from inside the VNet."
+  description = "Attach a Standard static public IP. Without it the bastion is reachable only from inside the VNet."
   type        = bool
   default     = true
 }

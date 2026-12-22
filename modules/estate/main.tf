@@ -1,5 +1,4 @@
 # One estate: everything a flat deployment (adds, web-app, web-app-adds) builds.
-# Ported from the AWS modules/estate, which composed thirteen leaf modules.
 #
 # Order of trust: identities and role assignments are created before any VM,
 # and the control node waits for them and for the NAT association, so its

@@ -61,7 +61,7 @@ variable "rbac_propagation_wait" {
 }
 
 variable "attach_secrets_policy" {
-  description = "Grant reader_principal_id Key Vault Secrets User on the vault. A flag rather than a check on the ID, because the ID comes from another module and is unknown at plan time, so it cannot drive count. Same reasoning as the AWS flag of the same name."
+  description = "Grant reader_principal_id Key Vault Secrets User on the vault. A flag rather than a check on the ID, because the ID comes from another module and is unknown at plan time, so it cannot drive count."
   type        = bool
   default     = false
 }
@@ -78,7 +78,7 @@ variable "reader_principal_id" {
 # ---------------------------------------------------------------------------
 
 variable "populate_ansible_secret" {
-  description = "Write the secret. With false the vault exists but the secret does not, and every Ansible lookup fails rather than returning empty (same behaviour as the AWS build)."
+  description = "Write the secret. With false the vault exists but the secret does not, and every Ansible lookup fails rather than returning empty."
   type        = bool
   default     = true
 }
@@ -99,7 +99,7 @@ variable "winrm_username" {
 }
 
 variable "winrm_password" {
-  description = "Windows local administrator password. Required, no default, as in the AWS build."
+  description = "Windows local administrator password. Required, no default."
   type        = string
   sensitive   = true
 

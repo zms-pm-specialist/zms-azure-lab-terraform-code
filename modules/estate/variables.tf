@@ -52,7 +52,7 @@ variable "vnet_cidr" {
 }
 
 variable "subnet_newbits" {
-  description = "Bits added to the VNet prefix per tier subnet (8: /16 -> /24, as on AWS)."
+  description = "Bits added to the VNet prefix per tier subnet (8: /16 -> /24)."
   type        = number
   default     = 8
 }
@@ -309,7 +309,7 @@ variable "windows_admin_username" {
 }
 
 variable "windows_admin_password" {
-  description = "Windows local administrator password (winrm_password). Required, as on AWS."
+  description = "Windows local administrator password (winrm_password). Required."
   type        = string
   sensitive   = true
 }

@@ -1,6 +1,5 @@
 # One Key Vault per estate holding one secret: a JSON document with eight keys.
-# Replaces the AWS Secrets Manager secret. The consolidated-document pattern
-# and the "look up one field at a time" convention in Ansible carry over as is.
+# Ansible looks up one field at a time from the consolidated document.
 #
 # Vault settings that matter for a lab that is torn down and rebuilt:
 #   - purge_protection_enabled = false. With it on, the vault cannot be purged
@@ -95,7 +94,7 @@ resource "azurerm_key_vault_secret" "ansible_credentials" {
   depends_on = [time_sleep.rbac_propagation]
 }
 
-# Replaces the AWS inline secrets-read policy. Scoped to the vault, which
+# Read access for the control identity. Scoped to the vault, which
 # holds nothing but this one secret.
 resource "azurerm_role_assignment" "reader_secrets_user" {
   count = var.attach_secrets_policy ? 1 : 0

@@ -1,10 +1,10 @@
-# examples/adds: the Active Directory lab. 7 VMs, as on AWS:
+# examples/adds: the Active Directory lab. 7 VMs:
 # 5 x Windows Server 2022 (dc, adc, rodc, client, fileshare), the Windows RDP
 # bastion and the Ansible control node. The forest is ad_domain_name
 # (default safemarch.local).
 
 locals {
-  # Fixed at the deployment boundary, as on AWS. Exactly one dc: windows-adds
+  # Fixed at the deployment boundary. Exactly one dc: windows-adds
   # creates a forest on every role_dc host. adc is the additional writable DC
   # (it must exist before rodc, which replicates from a writable DC). dc, adc
   # and rodc get static IPs .10, .11, .12 in the private-app subnet.

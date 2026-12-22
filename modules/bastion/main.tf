@@ -1,15 +1,13 @@
-# Linux SSH bastion in the public subnet, ported from the AWS `bastion`
-# module. More load-bearing than on AWS: there is no Session Manager fallback
-# and Azure Bastion is not deployed (decision 4).
+# Linux SSH bastion in the public subnet. It is the only SSH way in: Azure
+# Bastion is not deployed (decision 4).
 #
-# Tags: Role = bastion and deliberately no OS tag (as on AWS), so it joins
+# Tags: Role = bastion and deliberately no OS tag, so it joins
 # role_bastion but no os_* group and is never configured by Ansible.
 #
 # Two NSGs must both allow inbound SSH: the public subnet NSG (network module)
 # and this NIC NSG, which narrows it to tcp/22 for this host.
 #
-# The AWS cloud-init (package_update plus SSM agent) is dropped: SSM has no
-# Azure counterpart and the package update was incidental.
+# No custom_data: the bastion needs no first-boot configuration.
 
 locals {
   name = "${var.base_name}-bastion-${var.suffix}"

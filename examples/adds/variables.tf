@@ -155,7 +155,7 @@ variable "windows_admin_username" {
 }
 
 variable "windows_admin_password" {
-  description = "Windows local administrator password (winrm_password). Required, as on AWS. Put it in secrets.auto.tfvars."
+  description = "Windows local administrator password (winrm_password). Required. Put it in secrets.auto.tfvars."
   type        = string
   sensitive   = true
 }

@@ -1,20 +1,19 @@
-# Flat four-tier VNet, ported from the AWS `network` module.
+# Flat four-tier VNet.
 #
-# What changes from AWS:
-#   - One subnet per tier, not one per AZ per tier. Azure subnets span the
-#     region; zones are a property of the VM. The cidrsubnet offsets
-#     (0, 10, 20, 30) are unchanged, so the address plan is the same.
-#   - No internet gateway and no route tables. Azure system routes already
+# Design notes:
+#   - One subnet per tier. Azure subnets span the region; zones are a
+#     property of the VM. Tiers sit at cidrsubnet offsets 0, 10, 20 and 30.
+#   - No route tables. Azure system routes already
 #     cover intra-VNet traffic and default egress; outbound is via the NAT
 #     Gateway attached to every subnet.
 #   - default_outbound_access_enabled = false on every subnet, so egress does
 #     not depend on which API version the provider happens to use.
-#   - No VPC endpoints. ARM and Key Vault traffic leaves through the NAT
+#   - No private endpoints. ARM and Key Vault traffic leaves through the NAT
 #     Gateway; nothing needs a private path for the lab.
 #
-# Security model: deliberately flat, as on AWS. Every NSG keeps the Azure
-# default rule AllowVnetInBound (priority 65000), which is the Azure form of
-# the AWS "all protocols from the VPC CIDR" workload security group. The only
+# Security model: deliberately flat. Every NSG keeps the Azure default rule
+# AllowVnetInBound (priority 65000), which admits all protocols from anywhere
+# in the VNet. The only
 # custom rule is on the public subnet, for the bastions. Do not "fix" the
 # private NSGs; the flat model is a teaching choice.
 
@@ -112,8 +111,8 @@ resource "azurerm_network_security_group" "this" {
   location            = var.location
   resource_group_name = var.resource_group_name
 
-  # Subnets cannot carry tags in Azure, so the AWS subnet Tier tag lives on
-  # the subnet's NSG instead. Decorative, as on AWS.
+  # Subnets cannot carry tags in Azure, so the Tier tag lives on the subnet's
+  # NSG instead. Decorative.
   tags = merge(var.tags, { Tier = each.key })
 
   dynamic "security_rule" {
@@ -142,8 +141,7 @@ resource "azurerm_subnet_network_security_group_association" "this" {
 }
 
 # ---------------------------------------------------------------------------
-# Egress: one NAT Gateway for the whole VNet (the AWS deployments all ran
-# single_nat_gateway = true). Regional, no zone pinning.
+# Egress: one NAT Gateway for the whole VNet. Regional, no zone pinning.
 # ---------------------------------------------------------------------------
 
 resource "azurerm_public_ip" "nat" {

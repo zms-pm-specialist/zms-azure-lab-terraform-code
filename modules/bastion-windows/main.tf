@@ -1,5 +1,4 @@
-# Windows RDP bastion in the public subnet, ported from the AWS
-# `bastion-windows` module.
+# Windows RDP bastion in the public subnet.
 #
 # Not configured by Ansible: OS = bastion produces an os_bastion group with no
 # group_vars and no converge plays. Role = bastion as on the Linux bastion.
@@ -9,14 +8,10 @@
 # control node can run the flow tests' F5/F6 probes from here
 # (playbooks/flow-bastion.yml in the Ansible repo). That is the only use:
 # converge never targets the bastion. Set bootstrap_winrm = false to keep it
-# fully unmanaged, as on AWS.
+# fully unmanaged.
 #
-# The AWS <powershell> user-data (local admin, SSM agent, enable RDP) is not
-# needed: Azure creates the admin from admin_username/admin_password, RDP is
-# enabled on Azure Windows images, and SSM has no counterpart.
-#
-# (The AWS module header mentioned optional SSH access it never implemented;
-# that note is not carried over.)
+# No first-boot script: Azure creates the admin from
+# admin_username/admin_password, and RDP is enabled on Azure Windows images.
 
 locals {
   name = "${var.base_name}-bastion-win-${var.suffix}"

@@ -1,5 +1,5 @@
-# Replaces the AWS `deployment` module (shared instance profile) and the IAM
-# role inside `ansible-control`.
+# Managed identities for the Ansible control node and, optionally, the
+# workload VMs.
 #
 # User-assigned rather than system-assigned identities: they exist before any
 # VM boots, so role assignments have time to propagate before cloud-init on
@@ -15,7 +15,6 @@ resource "azurerm_user_assigned_identity" "control" {
   tags                = var.tags
 }
 
-# Replaces the inline ec2-inventory-read policy (DescribeInstances etc.).
 # Reader on the resource group is what azure_rm needs to enumerate VMs, NICs
 # and their tags, and it also bounds the inventory to this estate.
 resource "azurerm_role_assignment" "control_inventory_reader" {

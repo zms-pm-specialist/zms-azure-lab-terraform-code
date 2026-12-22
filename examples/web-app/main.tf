@@ -1,4 +1,4 @@
-# examples/web-app: the three-tier Service Desk. 6 VMs, as on AWS:
+# examples/web-app: the three-tier Service Desk. 6 VMs:
 # 4 x Ubuntu 24.04 (web, middleware, db, client), the Linux SSH bastion and the
 # Ansible control node. The db host runs Oracle MySQL (Ansible ubuntu-mysql),
 # which is why the MariaDB-only ZMS microservices do not deploy here.

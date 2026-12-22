@@ -1,10 +1,7 @@
 # The ring-fenced estate: one VNet, a shared admin block (bastion, control
-# node) and 2-3 environment rings of four tiers each. Ported from the AWS
-# modules/estate-ringfenced.
+# node) and 2-3 environment rings of four tiers each.
 #
-# On AWS the fence was one lever inside compute-ubuntu (narrow vpc_cidr to the
-# ring, re-admit the shared /24s via trusted_cidrs), which is why rings could
-# only be Ubuntu. Here the ring NSGs are open to the whole VNet (no network
+# The ring NSGs are open to the whole VNet (no network
 # fence, see network-ringfence), so compute-linux needs no ring awareness
 # beyond a per-host subnet and the AppEnv tag, and any distro works
 # (var.tier_os).
@@ -266,7 +263,7 @@ module "dns" {
   link_name           = "${module.naming.base_name}-dnslink-${module.naming.suffix}"
   tags                = module.naming.tags
 
-  # Keys "<ring>-<tier>" are known at plan time (the AWS roles_by_key trick).
+  # Keys "<ring>-<tier>" are known at plan time (compute-linux's roles_by_key output).
   a_records = var.dns_host_aliases ? module.rings.private_ips : {}
 }
 

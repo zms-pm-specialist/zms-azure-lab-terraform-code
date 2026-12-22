@@ -36,13 +36,13 @@ variable "create_control_identity" {
 }
 
 variable "assign_inventory_reader" {
-  description = "Grant the control identity Reader on the estate resource group (replaces the AWS ec2-inventory-read policy)."
+  description = "Grant the control identity Reader on the estate resource group (lets the azure_rm inventory list the estate's VMs)."
   type        = bool
   default     = true
 }
 
 variable "create_workload_identity" {
-  description = "Create a shared identity for workload VMs. Only needed if workloads read from an artifact storage account (the AWS artifact_bucket case)."
+  description = "Create a shared identity for workload VMs. Only needed if workloads read from an artifact storage account."
   type        = bool
   default     = false
 }

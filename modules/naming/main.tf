@@ -1,6 +1,5 @@
 # Zero-resource module: computes names and the standard tag map for one estate.
-# Ported from the AWS `naming` module, plus the Azure-specific names that have
-# length or character limits AWS did not impose.
+# Includes the Azure-specific names that have length or character limits.
 
 locals {
   # "zms-webapp": prefix for ordinary resource names.
@@ -29,8 +28,7 @@ locals {
   # the compact base + suffix is at most 24 and always starts with a letter.
   key_vault_name = "kv${substr(local.compact_base, 0, 22 - length(var.suffix))}${var.suffix}"
 
-  # Key Vault secret names allow only letters, digits and hyphens. The AWS name
-  # ("<prefix>-<env>/ansible-credentials-<suffix>") contains "/" and is invalid here.
+  # Key Vault secret names allow only letters, digits and hyphens (no "/").
   secret_name = "${local.base_name}-ansible-credentials-${var.suffix}"
 
   # Windows computer_name (NetBIOS) is capped at 15 characters. compute-windows

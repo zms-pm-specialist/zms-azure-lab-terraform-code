@@ -1,16 +1,13 @@
-# One module for every Linux distribution, replacing compute-ubuntu,
-# compute-rhel, compute-sles and compute-amazonlinux. The four AWS copies were
-# the root cause of the "feature exists in one copy only" review findings.
+# One module for every Linux distribution (Ubuntu, RHEL, SLES), so a feature
+# added here reaches every distro at once.
 #
-# Dropped from AWS, with reasons:
-#   - Per-module security group and trusted_cidrs: subnet NSGs carry the flat
-#     model (AllowVnetInBound), in network-ringfence as everywhere else.
-#   - metadata_options (IMDSv2): Azure IMDS always requires the Metadata
-#     header and has no setting.
-#   - lifecycle.ignore_changes = [ami]: version = "latest" is stored as the
-#     literal string and does not churn the plan. Re-image with -replace.
-#   - SSM agent user-data: no Azure counterpart; the Azure VM agent ships in
-#     the images.
+# Design notes:
+#   - No per-VM security group: subnet NSGs carry the flat model
+#     (AllowVnetInBound), in network-ringfence as everywhere else.
+#   - No metadata settings: Azure IMDS always requires the Metadata header.
+#   - Image version = "latest" is stored as the literal string and does not
+#     churn the plan. Re-image with -replace.
+#   - No agent install in custom_data: the Azure VM agent ships in the images.
 
 locals {
   hosts = {
@@ -21,8 +18,8 @@ locals {
       admin     = var.admin_usernames[h.distro]
 
       # Contract tags last, so neither var.tags nor host tags can change them.
-      # OSVersion whenever a version is given: always on rhel and sles, as on
-      # AWS, and on ubuntu only when os_version is set explicitly, so existing
+      # OSVersion whenever a version is given: always on rhel and sles, and
+      # on ubuntu only when os_version is set explicitly, so existing
       # Ubuntu hosts (no os_version) keep exactly the tags they have.
       tags = merge(
         var.tags,
@@ -98,8 +95,8 @@ resource "azurerm_linux_virtual_machine" "this" {
     }
   }
 
-  # Managed storage. Serial console and boot logs replace SSM Session Manager
-  # as the way into a host whose network or cloud-init failed.
+  # Managed storage. Serial console and boot logs are the way into a host
+  # whose network or cloud-init failed.
   boot_diagnostics {}
 
   tags = each.value.tags

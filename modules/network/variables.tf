@@ -29,7 +29,7 @@ variable "tags" {
 # ---------------------------------------------------------------------------
 
 variable "vnet_cidr" {
-  description = "VNet address space, e.g. 10.191.0.0/16. Tier subnets are carved from it with cidrsubnet(vnet_cidr, subnet_newbits, offset), the same arithmetic as the AWS build."
+  description = "VNet address space, e.g. 10.191.0.0/16. Tier subnets are carved from it with cidrsubnet(vnet_cidr, subnet_newbits, offset)."
   type        = string
 
   validation {
@@ -39,7 +39,7 @@ variable "vnet_cidr" {
 }
 
 variable "subnet_newbits" {
-  description = "Bits added to the VNet prefix for each tier subnet. 8 turns a /16 into /24s, as on AWS. Must leave room for offset 30 (at least 5 bits) and give subnets of /29 or larger."
+  description = "Bits added to the VNet prefix for each tier subnet. 8 turns a /16 into /24s. Must leave room for offset 30 (at least 5 bits) and give subnets of /29 or larger."
   type        = number
   default     = 8
 
@@ -118,7 +118,7 @@ variable "extra_subnets" {
 }
 
 variable "create_private_eks_subnet" {
-  description = "Create the private-eks tier. Reserved capacity, as on AWS: nothing lands there today. The name is kept for parity with the AWS address plan."
+  description = "Create the private-eks tier. Reserved capacity: nothing lands there today."
   type        = bool
   default     = true
 }
@@ -162,7 +162,7 @@ variable "nat_idle_timeout_minutes" {
 }
 
 variable "bastion_allowed_cidrs" {
-  description = "Source CIDRs allowed to reach the bastions (tcp/22 and tcp/3389) through the public subnet NSG. No default, as on AWS. The bastion modules narrow this again with a NIC-level NSG per host."
+  description = "Source CIDRs allowed to reach the bastions (tcp/22 and tcp/3389) through the public subnet NSG. No default. The bastion modules narrow this again with a NIC-level NSG per host."
   type        = list(string)
 
   validation {

@@ -1,5 +1,5 @@
 # Private Ubuntu control node: pulls the Ansible repo and pushes
-# configuration to the estate on systemd timers (push model, as on AWS).
+# configuration to the estate on systemd timers (push model).
 #
 # Tags: Role = ansible-control and OS = linux. The node joins role_ansible-control
 # and os_linux, so site.yml's Linux baseline also converges the control node

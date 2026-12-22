@@ -1,16 +1,14 @@
 # WinRM-over-HTTPS bootstrap for Ansible, run as SYSTEM by Azure Run Command
-# (decision 3). Ported from the AWS compute-windows <powershell> user-data.
+# (decision 3).
 #
-# Same design as AWS: every step wrapped in its own try/catch with
-# ErrorActionPreference Continue, and a transcript at
-# C:\Windows\Temp\winrm-bootstrap.log. On AWS the transcript was the only way
-# to tell a dead script from a working listener, because EC2Launch opened its
-# own 5986 listener. Azure opens none, so a closed 5986 means this script
+# Every step is wrapped in its own try/catch with ErrorActionPreference
+# Continue, and a transcript goes to C:\Windows\Temp\winrm-bootstrap.log.
+# Azure opens no 5986 listener of its own, so a closed 5986 means this script
 # failed; the final check below also sets a non-zero exit code, visible with
 #   az vm run-command show ... --instance-view
 #
-# Changes from AWS: no SSM agent step; the admin account is created by Azure
-# from admin_username/admin_password, so step 1 only re-asserts group
+# The admin account is created by Azure from admin_username/admin_password,
+# so step 1 only re-asserts group
 # membership and the token policy; an existing self-signed certificate is
 # reused instead of minting a new one on every run; idempotent firewall rule.
 
@@ -47,7 +45,7 @@ try {
     Write-Output "step 1: LocalAccountTokenFilterPolicy = 1"
 } catch { Write-Output "WARN step 1 (LocalAccountTokenFilterPolicy): $_" }
 
-# 2. (AWS: SSM agent.) Nothing to do: the Azure VM agent is in the image.
+# 2. Agent: nothing to do, the Azure VM agent is in the image.
 
 # 3. WinRM over HTTPS on 5986.
 try {
